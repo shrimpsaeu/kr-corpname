@@ -15,15 +15,13 @@
 
 ## 설치
 
-아직 PyPI에는 올리지 않았습니다. GitHub에서 바로 설치하세요(Git이 설치돼 있어야 합니다).
-
 ```bash
-pip install "git+https://github.com/shrimpsaeu/kr-corpname.git"
+pip install kr-corpname
 ```
 
-Git이 없다면 저장소 페이지의 **Code → Download ZIP** 으로 받아 압축을 풀고, 그 폴더에서 `pip install .` 을 실행하세요.
+아직 릴리스하지 않은 최신 코드는 `pip install "git+https://github.com/shrimpsaeu/kr-corpname.git"` 로 설치할 수 있습니다.
 
-처음 쓰는 분은 [사용 설명서](docs/사용설명서.md)부터 보세요. 설치부터 엑셀 거래처 목록 정리까지 순서대로 안내합니다.
+처음 쓰는 분은 [사용 설명서](https://github.com/shrimpsaeu/kr-corpname/blob/main/docs/사용설명서.md)부터 보세요. 설치부터 엑셀 거래처 목록 정리까지 순서대로 안내합니다.
 
 ## 빠른 시작
 
