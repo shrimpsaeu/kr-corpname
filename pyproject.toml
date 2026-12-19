@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kr-corpname"
+version = "0.2.0"
+description = "㈜, (주), 주식회사, Co., Ltd. 처럼 제각각인 한국 회사명 표기를 정리하고 같은 회사끼리 매칭합니다."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Park JoonSeo" }]
+keywords = ["korean", "company name", "normalization", "entity resolution", "회사명", "법인명", "정규화"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: Korean",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/shrimpsaeu/kr-corpname"
+Documentation = "https://github.com/shrimpsaeu/kr-corpname/blob/main/docs/%EC%82%AC%EC%9A%A9%EC%84%A4%EB%AA%85%EC%84%9C.md"
+Issues = "https://github.com/shrimpsaeu/kr-corpname/issues"
+Changelog = "https://github.com/shrimpsaeu/kr-corpname/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+kr-corpname = "kr_corpname.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kr_corpname"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/kr_corpname"]
+addopts = "--doctest-modules --ignore=src/kr_corpname/__main__.py -q"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # 한글·전각 문자를 일부러 다룸
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
